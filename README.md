@@ -1,6 +1,7 @@
 # GratiJournal 
 
 A full-stack MERN gratitude journal application with secure JWT authentication. Your personal digital space to track daily gratitude and cultivate positivity.
+![dashboard](added.PNG)
 
 ##  Features
 
@@ -9,6 +10,8 @@ A full-stack MERN gratitude journal application with secure JWT authentication. 
 - **CRUD Operations** - Create, read, update, and delete your journal entries
 - **Modern UI** - Clean, responsive design built with React
 - **RESTful API** - Robust backend with Express.js and MongoDB
+
+  ![login](login.PNG)
 
 ##  Tech Stack
 
