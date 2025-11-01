@@ -1,0 +1,540 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #8B5FBF;
+  --primary-light: #B39CD0;
+  --secondary: #FF9671;
+  --accent: #00C9A7;
+  --text-dark: #2C2C54;
+  --text-light: #6D6D80;
+  --background: #F9F7FE;
+  --card-bg: #FFFFFF;
+  --shadow: 0 4px 12px rgba(139, 95, 191, 0.08);
+  --shadow-hover: 0 8px 24px rgba(139, 95, 191, 0.12);
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--background);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid rgba(139, 95, 191, 0.1);
+  padding: 1.5rem 0;
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Home Page */
+.home-page {
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.page-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Content Sections */
+.content-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(139, 95, 191, 0.08);
+}
+
+.content-section:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Journal Form */
+.journal-form {
+  position: sticky;
+  top: 2rem;
+}
+
+.journal-form h2 {
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journal-form h2::before {
+  content: "✨";
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid #E8E6F2;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: var(--transition);
+  background: #FCFBFF;
+  font-family: inherit;
+  color: var(--text-dark);
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Buttons - Minimalist Style */
+.btn {
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #7A4FA8;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-light);
+  border: 1.5px solid #E8E6F2;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.btn-edit {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary-light);
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-edit:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-delete {
+  background: transparent;
+  color: #FF6B6B;
+  border: 1.5px solid #FFE0E0;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-delete:hover {
+  background: #FF6B6B;
+  color: white;
+}
+
+/* Journal List */
+.journal-list h2 {
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journal-list h2::before {
+  content: "📖";
+}
+
+.journals-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Journal Card - Minimalist */
+.journal-card {
+  background: var(--card-bg);
+  border: 1.5px solid rgba(139, 95, 191, 0.1);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: var(--transition);
+  position: relative;
+}
+
+.journal-card:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.journal-card.editing {
+  background: #FFFBF5;
+  border-color: #FFE8CC;
+}
+
+.journal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.journal-card-header h3 {
+  color: var(--text-dark);
+  margin: 0;
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.journal-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.journal-content {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  white-space: pre-wrap;
+  font-size: 1rem;
+  background: #F9F7FE;
+  padding: 1.25rem;
+  border-radius: 8px;
+  border-left: 3px solid var(--primary-light);
+}
+
+.journal-date {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: right;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* Utility Classes */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.no-journals {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-light);
+  font-size: 1rem;
+  background: #F9F7FE;
+  border-radius: var(--radius);
+  border: 1.5px dashed #E8E6F2;
+}
+
+.no-journals::before {
+  content: "💫";
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1rem;
+  }
+  
+  .journal-form {
+    position: static;
+  }
+  
+  .journal-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .journal-actions {
+    justify-content: flex-start;
+  }
+  
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .nav-links {
+    gap: 1.5rem;
+  }
+  
+  .content-section {
+    padding: 1.5rem;
+  }
+}
+
+/* Animation for new journal cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journal-card {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Focus states for accessibility */
+.btn:focus, .form-input:focus, .form-textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F3FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Heartfelt touches */
+.journal-card::before {
+  content: '"';
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 2rem;
+  color: var(--primary-light);
+  opacity: 0.3;
+  font-family: serif;
+}
+
+.journal-form h2, .journal-list h2 {
+  position: relative;
+}
+
+/* Gratitude vibe */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(179, 156, 208, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 150, 113, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+/* Auth Pages */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(139, 95, 191, 0.1);
+}
+
+.auth-card h1 {
+  color: var(--text-dark);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.auth-subtitle {
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-error {
+  background: #fee;
+  color: #c66;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #fcc;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.auth-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Navbar User */
+.nav-user {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Loading Container */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
